@@ -10,6 +10,9 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#2563eb">
   <link rel="apple-touch-icon" href="icon-192.jpg">
+  <link rel="stylesheet" href="pronunciation/word-insights.css">
+  <link rel="stylesheet" href="reading-selection.css">
+  <link rel="stylesheet" href="reading-mobile-select.css">
 </head>
 <body>
 
@@ -125,11 +128,112 @@
               <span id="dict-display-phonetic">/wɜːd/</span>
               <span id="dict-display-pos" class="badge" style="background: var(--primary-light); color: var(--primary); font-size: 0.85rem;">(noun)</span>
             </div>
+            <small id="dict-ipa-status" class="pron-ipa-status" role="status" aria-live="polite"></small>
+            <div class="pron-accent-control">
+              <label for="pron-accent-select">Giọng phát âm:</label>
+              <select id="pron-accent-select" aria-label="Chọn giọng phát âm tiếng Anh">
+                <option value="en-US">🇺🇸 Anh–Mỹ (US)</option>
+                <option value="en-GB">🇬🇧 Anh–Anh (UK)</option>
+              </select>
+            </div>
+            <small id="pron-accent-status" class="pron-accent-status" aria-live="polite"></small>
+            <!-- IPA-based practice hints: derived from the displayed dictionary IPA and example sentence. -->
+            <section id="pron-insights" class="pron-insights" aria-label="Kiến thức phát âm theo từ" aria-live="polite">
+              <h3 class="pron-insights-title">🔎 Phân tích phát âm từ vựng</h3>
+              <dl class="pron-insights-grid">
+                <div class="pron-insights-item"><dt>Sounds · Các âm</dt><dd id="pron-insights-sounds">Đang tải IPA...</dd></div>
+                <div class="pron-insights-item"><dt>Syllables · Âm tiết</dt><dd id="pron-insights-syllables">—</dd></div>
+                <div class="pron-insights-item"><dt>Stress · Trọng âm</dt><dd id="pron-insights-stress">—</dd></div>
+                <div class="pron-insights-item"><dt>Linking · Nối âm</dt><dd id="pron-insights-linking">—</dd></div>
+              </dl>
+              <p id="pron-insights-note" class="pron-insights-note"></p>
+            </section>
           </div>
           <button id="btn-save-to-notebook" class="btn btn-primary">
             ➕ Lưu vào sổ tay
           </button>
         </div>
+
+        <!-- Phase 2: microphone recorder; audio stays in browser memory only. -->
+        <div class="pron-recorder-entry">
+          <button type="button" id="btn-pron-practice" class="btn btn-secondary btn-sm" aria-expanded="false" aria-controls="pron-record-panel">
+            🎙️ Luyện phát âm từ này
+          </button>
+        </div>
+        <section id="pron-record-panel" class="pron-record-panel" aria-labelledby="pron-record-heading" hidden>
+          <div class="pron-record-head">
+            <div>
+              <h3 id="pron-record-heading">🎙️ Ghi âm và nghe lại</h3>
+              <p class="pron-record-description">Đọc từ <strong id="pron-record-target">—</strong> theo giọng <strong id="pron-record-accent">Anh–Mỹ</strong>.</p>
+            </div>
+            <button type="button" id="btn-pron-close" class="btn btn-secondary btn-sm" aria-label="Đóng phần luyện phát âm">Đóng</button>
+          </div>
+          <p class="pron-record-help">Bấm “Luyện phát âm từ này” để ghi âm ngay. Bấm Dừng ghi khi đọc xong (tối đa 15 giây); Vosk sẽ tự nhận diện trên máy. Bạn vẫn có thể nghe giọng mẫu và ghi lại khi cần.</p>
+          <div class="pron-record-actions">
+            <button type="button" id="btn-pron-record" class="btn btn-primary btn-sm">🎙️ Ghi lại / Thử lại</button>
+            <button type="button" id="btn-pron-stop" class="btn btn-secondary btn-sm" disabled>⏹ Dừng ghi</button>
+            <button type="button" id="btn-pron-clear" class="btn btn-secondary btn-sm" disabled>🗑️ Xóa bản ghi</button>
+            <span id="pron-record-timer" class="pron-record-timer" aria-label="Thời gian ghi âm">00:00 / 00:15</span>
+          </div>
+          <p id="pron-record-status" class="pron-record-status" role="status" aria-live="polite">Bản ghi được giữ tạm trong trình duyệt. Khi dừng ghi, ứng dụng tự gửi WAV đến server local để Vosk nhận diện; không gửi âm thanh lên cloud.</p>
+          <audio id="pron-record-playback" controls preload="none" aria-label="Nghe lại giọng của bạn" hidden></audio>
+          <section id="pron-compare-panel" class="pron-compare-panel" aria-label="So sánh phát âm" hidden>
+            <h4>🎧 So sánh giọng mẫu và giọng của bạn</h4>
+            <p class="pron-record-help">Nghe A và B nhiều lần, tập trung vào nguyên âm, phụ âm cuối và trọng âm. Không có điểm chấm tự động.</p>
+            <div class="pron-compare-actions">
+              <button type="button" id="btn-pron-compare-sample" class="btn btn-secondary btn-sm">🔊 A · Giọng mẫu</button>
+              <button type="button" id="btn-pron-compare-self" class="btn btn-secondary btn-sm">▶ B · Giọng của tôi</button>
+              <label for="pron-playback-speed">Tốc độ giọng tôi:</label>
+              <select id="pron-playback-speed" aria-label="Chọn tốc độ nghe lại bản ghi">
+                <option value="1">1.0×</option>
+                <option value="0.8">0.8×</option>
+                <option value="0.65">0.65×</option>
+              </select>
+            </div>
+            <p id="pron-compare-status" class="pron-compare-status" role="status" aria-live="polite"></p>
+            <figure class="pron-wave-figure">
+              <figcaption>Dạng sóng bản ghi của bạn (không phải biểu đồ chấm phát âm)</figcaption>
+              <canvas id="pron-user-waveform" height="88" width="640" role="img" aria-label="Dạng sóng biên độ bản ghi của bạn"></canvas>
+              <p id="pron-wave-meta">Đang đọc tín hiệu âm thanh...</p>
+            </figure>
+            <section id="pron-asr-panel" class="pron-asr-panel" aria-label="Nhận diện giọng nói offline">
+              <h4>🧠 AI nhận diện từ (local)</h4>
+              <p class="pron-record-help">Dùng Vosk trên máy local để nhận diện tự động từ được nói sau khi dừng ghi. Đây <strong>không phải</strong> điểm chấm phát âm hoặc đánh giá Anh–Anh/Anh–Mỹ.</p>
+              <button type="button" id="btn-pron-asr" class="btn btn-secondary btn-sm" disabled>🔄 Nhận diện lại (nếu cần)</button>
+              <p id="pron-asr-result" class="pron-asr-result" role="status" aria-live="polite">Sau khi dừng ghi, Vosk sẽ tự nhận diện. Bạn có thể thử lại nếu kết nối local gặp lỗi.</p>
+              <!-- Phase 6.1: microphone signal-quality precheck; NOT pronunciation grading. -->
+              <section id="pron-audio-quality" class="pron-audio-quality" aria-label="Kiểm tra chất lượng bản ghi" aria-live="polite" hidden>
+                <h5>🎛️ Kiểm tra tín hiệu ghi âm</h5>
+                <p id="pron-audio-quality-result" class="pron-audio-quality-result"></p>
+                <p class="pron-audio-quality-note">Chỉ kiểm tra mức âm lượng, thời lượng và clipping. Không chấm phát âm, không nhận biết lỗi âm vị hoặc giọng UK/US.</p>
+              </section>
+              <!-- Phase 6.2a: Vosk estimates word timestamps, not phoneme boundaries. -->
+              <section id="pron-word-timing" class="pron-word-timing" aria-label="Mốc thời gian nhận diện từ" aria-live="polite" hidden>
+                <h5>⏱️ Mốc thời gian từng từ (Vosk)</h5>
+                <p id="pron-word-timing-result" class="pron-word-timing-result"></p>
+                <div id="pron-word-timing-track" class="pron-word-timing-track"></div>
+                <p class="pron-word-timing-note">Đây là mốc ước tính theo TỪ, không phải căn chỉnh từng âm vị. Không dùng để đánh giá phát âm đúng/sai.</p>
+              </section>
+              <!-- Phase 6.2B pilot: optional MFA US phoneme forced alignment; no grading. -->
+              <section id="pron-phone-alignment" class="pron-phone-alignment" aria-label="Căn chỉnh âm vị MFA thử nghiệm">
+                <h5>🧩 Căn chỉnh từng âm (MFA — thử nghiệm)</h5>
+                <p class="pron-phone-note">Chỉ giọng US. Cần cài MFA trong môi trường Conda riêng. Nhấn nút để căn chỉnh theo từ mục tiêu, không đánh giá âm nào đúng hoặc sai. ARPAbet không phải IPA.</p>
+                <button type="button" id="btn-pron-align" class="btn btn-secondary btn-sm" disabled>🧪 Căn chỉnh âm vị bằng MFA</button>
+                <p id="pron-align-status" role="status" aria-live="polite" class="pron-phone-status">Nhận diện thành công từ US trước để bật tính năng thử nghiệm.</p>
+                <div id="pron-phone-track" class="pron-phone-track" hidden></div>
+                <!-- Phase 6.3A: signal features measured ONLY within genuine MFA phone intervals. -->
+                <section id="pron-acoustic-features" class="pron-acoustic-features" aria-label="Đặc trưng âm học theo từng khoảng âm" hidden>
+                  <h6>📊 Đặc trưng tín hiệu theo từng khoảng âm (thử nghiệm)</h6>
+                  <p id="pron-feature-status" role="status" class="pron-feature-status"></p>
+                  <div id="pron-feature-track" class="pron-feature-track"></div>
+                  <p class="pron-feature-note">RMS/Peak là mức tín hiệu (dBFS); ZCR là số lần sóng đổi dấu mỗi giây, rất nhạy với tạp âm. Các số đo KHÔNG phải điểm phát âm, không khẳng định một âm được đọc đúng/sai.</p>
+                </section>
+              </section>
+            </section>
+            <button type="button" id="btn-pron-compare-retry" class="btn btn-primary btn-sm">🎙️ Ghi lại để luyện thêm</button>
+          </section>
+          <p class="pron-record-disclaimer">Miễn phí, không dùng Azure hay API chấm phát âm. Khi dừng ghi, WAV tự gửi tới server local để Vosk nhận diện; MFA chỉ chạy khi bạn chủ động bấm căn chỉnh. MFA có thể tạo file tạm và xóa sau xử lý. Giọng mẫu có thể cần Internet nếu VocaMini dùng nguồn audio trực tuyến. So sánh bằng tai không xác định chính xác lỗi âm vị.</p>
+        </section>
 
         <!-- Image Illustration (TFlat style) -->
         <div id="dict-image-container" class="dict-image-container">
@@ -695,7 +799,26 @@
         <div id="reading-article-title" style="display: none; font-size: 1.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 18px; line-height: 1.4;"></div>
 
         <!-- The Tokenized Article Text -->
+        <p class="reading-translation-help">Bôi đen một cụm từ, câu hoặc đoạn văn để tự động dịch. Nhấn 🔊 để nghe cả đoạn. Nhấp một từ để tra nghĩa như trước.</p>
         <div id="reading-content-area" class="reading-content-area"></div>
+        <section id="reading-translation-panel" class="reading-translation-panel" aria-label="Dịch đoạn đã chọn" hidden>
+          <div class="reading-translation-header"><h3>📝 Đoạn tiếng Anh đã chọn</h3><button type="button" id="btn-reading-translate-close" class="reading-translation-close" aria-label="Đóng bản dịch">✕</button></div>
+          <blockquote id="reading-selected-text" class="reading-selected-text"></blockquote>
+          <div class="reading-translation-actions">
+            <label for="reading-tts-accent">Giọng đọc:</label>
+            <select id="reading-tts-accent" class="form-select" aria-label="Chọn giọng đọc đoạn văn">
+              <option value="en-US">🇺🇸 Anh–Mỹ</option>
+              <option value="en-GB">🇬🇧 Anh–Anh</option>
+            </select>
+            <button type="button" id="btn-reading-speak-selection" class="btn btn-primary btn-sm">🔊 Nghe đoạn đã chọn</button>
+            <button type="button" id="btn-reading-stop-speech" class="btn btn-secondary btn-sm" hidden>■ Dừng</button>
+            <button type="button" id="btn-reading-translate-retry" class="btn btn-secondary btn-sm" hidden>↻ Thử dịch lại</button>
+          </div>
+          <div id="reading-tts-status" class="reading-translation-status" role="status" aria-live="polite"></div>
+          <div id="reading-translation-status" class="reading-translation-status" role="status" aria-live="polite"></div>
+          <div id="reading-translation-output" class="reading-translation-result" aria-live="polite"></div>
+          <small class="reading-translation-status">Khi bôi đen, đoạn được chọn sẽ tự gửi đến Google Translate qua Internet. Chỉ gửi phần đã chọn, không gửi cả bài. Khi bấm loa, có thể dùng dịch vụ đọc trực tuyến nếu thiếu giọng đọc phù hợp trong trình duyệt.</small>
+        </section>
 
         <!-- Legend -->
         <div class="reading-legend">
@@ -1057,5 +1180,11 @@
   
   <!-- JavaScript Application Script -->
   <script src="app.js"></script>
+  <script src="pronunciation/recorder.js"></script>
+  <script src="pronunciation/accent-ipa.js"></script>
+  <script src="pronunciation/word-insights.js"></script>
+  <script src="reading-piper-browser.js"></script>
+  <script src="reading-selection.js"></script>
+  <script src="reading-mobile-select.js"></script>
 </body>
 </html>
