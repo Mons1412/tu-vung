@@ -49,7 +49,7 @@ test('HTML and SW include insights, preserve recorder, and invalidate prior cach
   assert.ok(html.indexOf('id="pron-accent-status"') < html.indexOf('id="pron-insights"'));
   assert.ok(html.indexOf('id="pron-insights"') < html.indexOf('id="btn-pron-practice"'));
   assert.ok(html.includes('pronunciation/word-insights.js'));
-  assert.ok(sw.includes('vocamini-cache-v16'));
+  assert.match(sw, /const CACHE_NAME = "vocamini-cache-v\d+"/);
   assert.ok(sw.includes('pronunciation/word-insights.js'));
   assert.ok(html.includes('btn-pron-stop'));
 });

@@ -11,6 +11,8 @@
   <meta name="theme-color" content="#2563eb">
   <link rel="apple-touch-icon" href="icon-192.jpg">
   <link rel="stylesheet" href="pronunciation/word-insights.css">
+  <link rel="stylesheet" href="reading-selection.css">
+  <link rel="stylesheet" href="reading-mobile-select.css">
 </head>
 <body>
 
@@ -797,7 +799,26 @@
         <div id="reading-article-title" style="display: none; font-size: 1.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 18px; line-height: 1.4;"></div>
 
         <!-- The Tokenized Article Text -->
+        <p class="reading-translation-help">Bôi đen một cụm từ, câu hoặc đoạn văn để tự động dịch. Nhấn 🔊 để nghe cả đoạn. Nhấp một từ để tra nghĩa như trước.</p>
         <div id="reading-content-area" class="reading-content-area"></div>
+        <section id="reading-translation-panel" class="reading-translation-panel" aria-label="Dịch đoạn đã chọn" hidden>
+          <div class="reading-translation-header"><h3>📝 Đoạn tiếng Anh đã chọn</h3><button type="button" id="btn-reading-translate-close" class="reading-translation-close" aria-label="Đóng bản dịch">✕</button></div>
+          <blockquote id="reading-selected-text" class="reading-selected-text"></blockquote>
+          <div class="reading-translation-actions">
+            <label for="reading-tts-accent">Giọng đọc:</label>
+            <select id="reading-tts-accent" class="form-select" aria-label="Chọn giọng đọc đoạn văn">
+              <option value="en-US">🇺🇸 Anh–Mỹ</option>
+              <option value="en-GB">🇬🇧 Anh–Anh</option>
+            </select>
+            <button type="button" id="btn-reading-speak-selection" class="btn btn-primary btn-sm">🔊 Nghe đoạn đã chọn</button>
+            <button type="button" id="btn-reading-stop-speech" class="btn btn-secondary btn-sm" hidden>■ Dừng</button>
+            <button type="button" id="btn-reading-translate-retry" class="btn btn-secondary btn-sm" hidden>↻ Thử dịch lại</button>
+          </div>
+          <div id="reading-tts-status" class="reading-translation-status" role="status" aria-live="polite"></div>
+          <div id="reading-translation-status" class="reading-translation-status" role="status" aria-live="polite"></div>
+          <div id="reading-translation-output" class="reading-translation-result" aria-live="polite"></div>
+          <small class="reading-translation-status">Khi bôi đen, đoạn được chọn sẽ tự gửi đến Google Translate qua Internet. Chỉ gửi phần đã chọn, không gửi cả bài. Khi bấm loa, có thể dùng dịch vụ đọc trực tuyến nếu thiếu giọng đọc phù hợp trong trình duyệt.</small>
+        </section>
 
         <!-- Legend -->
         <div class="reading-legend">
@@ -1162,5 +1183,8 @@
   <script src="pronunciation/recorder.js"></script>
   <script src="pronunciation/accent-ipa.js"></script>
   <script src="pronunciation/word-insights.js"></script>
+  <script src="reading-piper-browser.js"></script>
+  <script src="reading-selection.js"></script>
+  <script src="reading-mobile-select.js"></script>
 </body>
 </html>

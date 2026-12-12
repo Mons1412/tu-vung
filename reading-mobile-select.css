@@ -1,0 +1,26 @@
+/* VocaMini Reading v4.4 — automatic word tap / phrase swipe on touch devices. */
+.reading-content-area,
+.reading-content-area .r-word,
+.reading-content-area .r-punct,
+.reading-content-area p {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+}
+/* No scan-mode toggle; allow vertical page scrolling from inside Reading.
+   Horizontal swipes through words are handled by the touch event engine. */
+.reading-mobile-select-controls { display: none !important; }
+@media (pointer: coarse) {
+  .reading-content-area .r-word {
+    touch-action: pan-y;
+    -webkit-touch-callout: none;
+  }
+  .reading-content-area.reading-mobile-dragging,
+  .reading-content-area.reading-mobile-dragging * {
+    -webkit-user-select: none !important;
+    user-select: none !important;
+  }
+  .reading-content-area .r-word.reading-mobile-select-preview {
+    background: rgba(37, 99, 235, 0.25) !important;
+    border-radius: 3px;
+  }
+}

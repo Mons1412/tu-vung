@@ -28,3 +28,13 @@ __pycache__/
 
 .venv/
 models/
+
+# VocaMini Piper Browser generated artifacts
+browser_piper_dist/
+netlify_site/
+
+# Local IDE and model data
+.idea/
+*.onnx
+*.sqlite
+*.sqlite3

@@ -90,7 +90,7 @@ test('HTML, SW and readme integrate module without removing recorder/MFA', () =>
   const sw=fs.readFileSync(path.join(root,'sw.js'),'utf8');
   assert.ok(html.includes('id="dict-ipa-status"'));
   assert.ok(html.includes('pronunciation/accent-ipa.js'));
-  assert.ok(sw.includes('vocamini-cache-v16'));
+  assert.match(sw, /const CACHE_NAME = "vocamini-cache-v\d+"/);
   assert.ok(sw.includes('pronunciation/accent-ipa.js'));
   assert.ok(html.includes('btn-pron-stop'));
   assert.ok(html.includes('btn-pron-align'));

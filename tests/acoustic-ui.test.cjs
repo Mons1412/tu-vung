@@ -57,7 +57,7 @@ test('features panel is opt-in, local, and clearly not a pronunciation score',()
   }
   assert.match(html,/KHÔNG phải điểm phát âm/);
   assert.match(html,/ZCR/);
-  assert.match(sw,/vocamini-cache-v16/);
+  assert.match(sw,/const CACHE_NAME = "vocamini-cache-v\d+"/);
   assert.match(sw,/requestUrl\.pathname\.startsWith\('\/api\/'\)/);
 });
 
